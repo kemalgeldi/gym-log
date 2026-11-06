@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "gym-log",
+    "name": "Gym Log",
     "slug": "gym-log",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "gymlog",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "ios": {
       "icon": "./assets/expo.icon"
     },

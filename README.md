@@ -1,56 +1,79 @@
-# Welcome to your Expo app 👋
+# Gym Log — дневник тренировок
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Личный дневник тренировок, который я создаю для собственного использования. Это мой первый мобильный проект: на нём я изучаю React Native и Expo и хочу пройти весь путь от первой версии до публикации в App Store и Google Play.
 
-## Get started
+## Текущий статус — этап 1
 
-1. Install dependencies
+Проект находится на ранней стадии разработки. Готова первая версия для записи тренировок с локальным сохранением данных. Приложение уже запущено на iPhone через Expo Go; полноценное тестирование на устройствах и публикация в магазинах ещё впереди.
 
-   ```bash
-   npm install
-   ```
+Этот репозиторий будет пополняться по мере разработки: здесь можно следить за изменениями, текущими возможностями и следующими этапами.
 
-2. Start the app
+## Что уже работает
 
-   ```bash
-   npx expo start
-   ```
+- Создание тренировки и изменение её названия.
+- Выбор упражнений из каталога и добавление своих.
+- Запись веса и повторений в каждом подходе.
+- Отметка выполненных подходов.
+- Завершение тренировки и просмотр истории.
+- Просмотр результатов прошлого выполнения упражнения.
+- Автоматическое сохранение и восстановление незавершённой тренировки.
 
-In the output, you'll find options to open the app in a
+## Что планирую дальше
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+1. Проверить приложение на собственных тренировках, исправить ошибки и улучшить удобство ввода.
+2. Добавить редактирование завершённых тренировок и таймер отдыха.
+3. Добавить шаблоны тренировок и графики прогресса.
+4. Проверить работу на Android и подготовить отдельные сборки для обеих платформ.
+5. Подготовить страницы приложения и пройти публикацию в App Store и Google Play.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+План буду уточнять по мере использования приложения и обучения. Учёт веса тела, калорий и рекомендации по тренировкам пока остаются идеями для следующих версий.
 
-## Get a fresh project
+## Технологии
 
-When you're ready, run:
+- React Native и TypeScript.
+- Expo SDK 58 и Expo Router.
+- AsyncStorage для локального хранения тренировок.
+
+## Запуск
 
 ```bash
-npm run reset-project
+npm install
+npm run start:tunnel
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Открой новый QR-код камерой iPhone и выбери Expo Go для SDK 58. Сервер в Терминале должен оставаться запущенным. Для обычного подключения в одной локальной сети можно использовать `npm start`.
 
-### Other setup steps
+## Первая тренировка
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+1. Нажми «Начать тренировку». Название можно изменить.
+2. Добавь упражнение из каталога или создай своё.
+3. Введи вес и число повторений. В упражнениях с гантелями указывается вес **одной** гантели. Без дополнительного отягощения введи `0`.
+4. После выполнения подхода нажми галочку. Добавь следующий подход: значения предыдущего скопируются, а галочку нужно поставить заново.
+5. Заверши тренировку. В историю попадут только подходы с галочкой.
+6. Открой запись в истории, чтобы посмотреть результаты. При повторном добавлении упражнения будет виден результат прошлой тренировки.
 
-## Learn more
+Название, упражнения и черновики подходов сохраняются автоматически через AsyncStorage. После закрытия приложения незавершённую тренировку можно продолжить. Статус сохранения отображается внизу экрана; при ошибке доступен повтор сохранения.
 
-To learn more about developing your project with Expo, look at the following resources:
+Данные хранятся только на устройстве. Синхронизации и резервного копирования пока нет; удаление приложения или данных Expo Go может удалить дневник. Тестовые данные браузера независимы от данных iPhone.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Как устроен код
 
-## Join the community
+- `src/app/index.tsx` — главная страница и история.
+- `src/app/workout.tsx` — текущая тренировка.
+- `src/app/history/[id].tsx` — результаты выбранной тренировки.
+- `src/components/gym/` — кнопки, карточки подходов и выбор упражнений.
+- `src/data/exercises.ts` — каталог упражнений.
+- `src/hooks/workout-store.tsx` — состояние дневника и сохранение на устройстве.
+- `src/hooks/use-workouts.ts` — доступ экранов к дневнику.
+- `src/lib/workouts.ts` — типы данных, проверка ввода и завершение тренировки.
 
-Join our community of developers creating universal apps.
+## Проверки
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm test
+npx tsc --noEmit
+npm run lint
+npx expo-doctor
+```
+
+Тесты используют встроенный тестовый модуль Node.js и запуск TypeScript в Node.js 22.18+.
