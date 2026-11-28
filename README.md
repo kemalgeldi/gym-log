@@ -1,73 +1,56 @@
-# Gym Log — дневник тренировок
+# Gym Log
 
-Личный дневник тренировок, который я создаю для собственного использования. Это мой первый мобильный проект: на нём я изучаю React Native и Expo и хочу пройти весь путь от первой версии до публикации в App Store и Google Play.
+Gym Log is a mobile workout journal for recording exercises, weights, and reps. It saves sessions on the device so you can resume a workout and check your previous sets at the gym.
 
-## Текущий статус — этап 1
+<!--
+Add three iPhone screenshots under docs/screenshots/:
+- active-workout.png
+- exercise-picker.png
+- workout-history.png
+-->
 
-Проект находится на ранней стадии разработки. Готова первая версия для записи тренировок с локальным сохранением данных. Приложение уже запущено на iPhone через Expo Go; полноценное тестирование на устройствах и публикация в магазинах ещё впереди.
+## Features
 
-Этот репозиторий будет пополняться по мере разработки: здесь можно следить за изменениями, текущими возможностями и следующими этапами.
+- Start and name a workout.
+- Pick exercises from the catalog or add your own.
+- Log weights and reps, then mark each completed set.
+- Copy values from the previous set when adding a new one.
+- See your last recorded results for an exercise during a workout.
+- Resume a draft after closing the app.
+- Browse completed workouts and review individual sets.
 
-## Что уже работает
+## Stack
 
-- Создание тренировки и изменение её названия.
-- Выбор упражнений из каталога и добавление своих.
-- Запись веса и повторений в каждом подходе.
-- Отметка выполненных подходов.
-- Завершение тренировки и просмотр истории.
-- Просмотр результатов прошлого выполнения упражнения.
-- Автоматическое сохранение и восстановление незавершённой тренировки.
+- React Native and TypeScript for the app and workout logic.
+- Expo SDK 58 and Expo Router for screens and navigation.
+- AsyncStorage for workout history and the active draft.
 
-## Что планирую дальше
+## Project structure
 
-1. Проверить приложение на собственных тренировках, исправить ошибки и улучшить удобство ввода.
-2. Добавить редактирование завершённых тренировок и таймер отдыха.
-3. Добавить шаблоны тренировок и графики прогресса.
-4. Проверить работу на Android и подготовить отдельные сборки для обеих платформ.
-5. Подготовить страницы приложения и пройти публикацию в App Store и Google Play.
-
-План буду уточнять по мере использования приложения и обучения. Учёт веса тела, калорий и рекомендации по тренировкам пока остаются идеями для следующих версий.
-
-## Технологии
-
-- React Native и TypeScript.
-- Expo SDK 58 и Expo Router.
-- AsyncStorage для локального хранения тренировок.
-
-## Запуск
-
-```bash
-npm install
-npm run start:tunnel
+```text
+src/
+  app/
+    index.tsx           Workout home and history
+    workout.tsx         Active workout
+    history/[id].tsx    Completed workout details
+  components/gym/       Exercise picker, cards, and form controls
+  data/exercises.ts     Built-in exercise catalog
+  hooks/                Journal state, persistence, and screen hooks
+  lib/workouts.ts       Workout types, validation, and completion
 ```
 
-Открой новый QR-код камерой iPhone и выбери Expo Go для SDK 58. Сервер в Терминале должен оставаться запущенным. Для обычного подключения в одной локальной сети можно использовать `npm start`.
+## Quick start
 
-## Первая тренировка
+Use Node.js 22.18 or a later 22.x release. Install dependencies and start the Expo dev server.
 
-1. Нажми «Начать тренировку». Название можно изменить.
-2. Добавь упражнение из каталога или создай своё.
-3. Введи вес и число повторений. В упражнениях с гантелями указывается вес **одной** гантели. Без дополнительного отягощения введи `0`.
-4. После выполнения подхода нажми галочку. Добавь следующий подход: значения предыдущего скопируются, а галочку нужно поставить заново.
-5. Заверши тренировку. В историю попадут только подходы с галочкой.
-6. Открой запись в истории, чтобы посмотреть результаты. При повторном добавлении упражнения будет виден результат прошлой тренировки.
+```bash
+npm ci
+npm start
+```
 
-Название, упражнения и черновики подходов сохраняются автоматически через AsyncStorage. После закрытия приложения незавершённую тренировку можно продолжить. Статус сохранения отображается внизу экрана; при ошибке доступен повтор сохранения.
+Open the terminal QR code with Expo Go on an iPhone on the same network. If the phone cannot reach the dev server over the local network, use `npm run start:tunnel`.
 
-Данные хранятся только на устройстве. Синхронизации и резервного копирования пока нет; удаление приложения или данных Expo Go может удалить дневник. Тестовые данные браузера независимы от данных iPhone.
-
-## Как устроен код
-
-- `src/app/index.tsx` — главная страница и история.
-- `src/app/workout.tsx` — текущая тренировка.
-- `src/app/history/[id].tsx` — результаты выбранной тренировки.
-- `src/components/gym/` — кнопки, карточки подходов и выбор упражнений.
-- `src/data/exercises.ts` — каталог упражнений.
-- `src/hooks/workout-store.tsx` — состояние дневника и сохранение на устройстве.
-- `src/hooks/use-workouts.ts` — доступ экранов к дневнику.
-- `src/lib/workouts.ts` — типы данных, проверка ввода и завершение тренировки.
-
-## Проверки
+## Checks
 
 ```bash
 npm test
@@ -76,4 +59,4 @@ npm run lint
 npx expo-doctor
 ```
 
-Тесты используют встроенный тестовый модуль Node.js и запуск TypeScript в Node.js 22.18+.
+The workout tests cover valid sets, workout completion, and loading saved journal data.
